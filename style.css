@@ -1,0 +1,767 @@
+:root {
+    --primary: #000000;
+    --accent: #2563eb;
+    --danger: #ef4444;
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --text: #0f172a;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+    --radius: 16px;
+}
+
+/* Dark Mode Variables */
+.dark-mode {
+    --primary: #ffffff;
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --text: #f8fafc;
+    --text-light: #94a3b8;
+    --border: #334155;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); transition: background 0.3s, color 0.3s; }
+
+.app-shell { max-width: 480px; margin: 0 auto; padding: 20px; }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.nav-logo, .login-logo { width: 32px; height: 32px; object-fit: contain; }
+.login-logo { width: 64px; height: 64px; margin-bottom: 20px; }
+
+h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px; }
+.account-label { font-size: 0.85rem; color: var(--text-light); margin-top: 5px; font-weight: 500; }
+
+.header-actions { display: flex; gap: 8px; }
+.btn-icon { background: var(--surface); border: 1px solid var(--border); padding: 8px; border-radius: 12px; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.btn-outline-sm { background: transparent; border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 0.75rem; font-weight: 600; cursor: pointer; color: var(--text); transition: all 0.2s; }
+
+.content { margin-top: 30px; }
+.task-creator-card { background: var(--surface); padding: 20px; border-radius: 24px; border: 1px solid var(--border); }
+#taskInput { width: 100%; padding: 12px; background: transparent; border: none; font-size: 1.1rem; font-weight: 600; color: var(--text); outline: none; }
+#taskInput::placeholder { color: var(--text-light); opacity: 0.5; }
+
+.scheduler-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0; }
+.input-group { display: flex; flex-direction: column; gap: 5px; }
+.input-group label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-light); letter-spacing: 0.5px; }
+.input-group input { padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-weight: 500; outline: none; }
+
+.btn-primary { 
+    width: 100%; 
+    background: var(--accent); /* Now it will change when you click black! */
+    color: #ffffff; 
+    border: none; 
+    padding: 14px; 
+    border-radius: 16px; 
+    font-weight: 700; 
+    font-size: 1rem; 
+    cursor: pointer; 
+    transition: all 0.2s; 
+}
+
+#taskList { list-style: none; margin-top: 25px; display: flex; flex-direction: column; gap: 12px; }
+li { background: var(--surface); padding: 16px; border-radius: 18px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; animation: slideIn 0.3s ease; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.task-text { font-weight: 600; font-size: 1rem; color: var(--text); }
+.completed-text { text-decoration: line-through; opacity: 0.5; }
+
+.auth-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.auth-card { width: 100%; max-width: 360px; text-align: center; }
+.auth-card h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 8px; }
+.auth-card p { color: var(--text-light); margin-bottom: 25px; }
+.auth-card input { width: 100%; padding: 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); margin-bottom: 15px; outline: none; font-size: 1rem; text-align: center; }
+
+#notification-area { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 400px; z-index: 4000; pointer-events: none; }
+.toast { background: var(--text); color: var(--bg); padding: 14px 20px; border-radius: 16px; margin-top: 10px; font-weight: 600; font-size: 0.9rem; box-shadow: 0 10px 25px rgba(0,0,0,0.1); pointer-events: auto; }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 2000; display: none; align-items: center; justify-content: center; }
+.modal-content { background: var(--bg); padding: 30px; border-radius: 24px; width: 90%; max-width: 340px; text-align: center; }
+.modal-buttons { display: flex; gap: 12px; margin-top: 25px; }
+.modal-buttons button { flex: 1; padding: 12px; border-radius: 12px; font-weight: 600; transition: all 0.2s ease; cursor: pointer; border: none; }
+
+.btn-ghost { background: transparent; color: var(--text-light); border: 1px solid var(--border) !important; }
+.btn-danger { background: var(--danger); color: white; }
+
+/* --- NEW HOVER EFFECTS FOR ALL BUTTONS --- */
+
+/* Hover for Add Task button */
+.btn-primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.2);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Hover for Toggle and Icons */
+.btn-icon:hover {
+    background: var(--border);
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Hover for Switch User button */
+.btn-outline-sm:hover {
+    background: var(--text);
+    color: var(--bg);
+}
+
+/* Hover for Checkboxes */
+.complete-check:hover {
+    transform: scale(1.2);
+}
+
+/* Hover for Trash/Delete Icon */
+.delete-icon:hover {
+    opacity: 1 !important;
+    transform: scale(1.3);
+    color: var(--danger);
+    transition: 0.2s;
+}
+
+/* Hover for Modal Buttons */
+.btn-ghost:hover {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.btn-danger:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+/* Specific Style for the ALARM STOP Button */
+.btn-stop-alarm {
+    background: white;
+    color: var(--danger);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: all 0.2s ease;
+}
+
+.btn-stop-alarm:hover {
+    transform: scale(1.05);
+    background: #fffafa;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* Login Screen Hero Section */
+.brand-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+    animation: slideUpFade 0.6s ease-out;
+}
+
+.login-logo-big {
+    width: 140px; /* Big fit size */
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+.login-app-name {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The Inverted Color Twist */
+.pro-tag {
+    background-color: var(--text); /* Automatically flips in Dark Mode */
+    color: var(--bg);              /* Automatically flips in Dark Mode */
+    padding: 2px 10px;
+    margin-left: 5px;
+    border-radius: 8px;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+}
+
+@keyframes slideUpFade {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+/* Settings Drawer Styles */
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(4px);
+    z-index: 5000;
+    display: none;
+    justify-content: flex-end;
+}
+
+.drawer-content {
+    width: 300px;
+    height: 100%;
+    background: var(--bg);
+    padding: 30px;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    animation: slideLeft 0.3s ease-out;
+}
+
+@keyframes slideLeft {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.profile-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.avatar-large {
+    font-size: 3rem;
+    background: var(--surface);
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    border: 1px solid var(--border);
+}
+
+.drawer-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+/* --- LOGIN & AUTH ENHANCEMENTS --- */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Styled Password Input to match your minimalist aesthetic */
+.auth-card input[type="password"] {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    outline: none;
+    font-size: 1rem;
+    text-align: center;
+    color: var(--text);
+    transition: all 0.2s ease;
+}
+
+/* Subtle focus effect using your blue accent color */
+.auth-card input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Smooth transition for the login screen branding */
+.brand-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.login-logo-big {
+    width: 140px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+/* --- THEME CUSTOMIZER STYLES --- */
+.setting-item-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.theme-palette {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    padding: 5px 0;
+}
+
+.color-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.2s ease, border-color 0.2s;
+}
+
+.color-dot:hover {
+    transform: scale(1.15);
+}
+
+.color-dot.active {
+    border-color: var(--text);
+    transform: scale(1.1);
+}
+/* --- THEME CUSTOMIZER STYLES --- */
+.setting-item-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.theme-palette {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    padding: 5px 0;
+}
+
+.color-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.2s ease, border-color 0.2s;
+}
+
+.color-dot:hover {
+    transform: scale(1.15);
+}
+
+.color-dot.active {
+    border-color: var(--text);
+    transform: scale(1.1);
+}
+
+/* Auth Enhancements */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.login-logo-big {
+    width: 140px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+.pro-tag {
+    background-color: var(--accent);
+    color: white;
+    padding: 2px 10px;
+    margin-left: 5px;
+    border-radius: 8px;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+}
+
+/* --- SELECTION FEATURE STYLES --- */
+.selection-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+    padding: 12px 20px;
+    border-radius: 14px;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    animation: slideIn 0.3s ease;
+}
+
+.selection-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.btn-danger-sm {
+    background: var(--danger);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-danger-sm:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+#selectAllCheck {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.select-task-check {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin-right: 15px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.select-task-check:hover, .select-task-check:checked {
+    opacity: 1;
+}
+/* --- SELECTION FEATURE STYLES --- */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.selection-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+    padding: 12px 20px;
+    border-radius: 14px;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    animation: slideIn 0.3s ease forwards;
+}
+
+.selection-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+.btn-danger-sm {
+    background: var(--danger);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-danger-sm:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+#selectAllCheck {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.select-task-check {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin-right: 15px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.select-task-check:hover, .select-task-check:checked {
+    opacity: 1;
+}
+/* --- TRASHCAN SELECTION STYLES --- */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shakeIcon {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(5deg); }
+    75% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.selection-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+    padding: 10px 20px;
+    border-radius: 14px;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    animation: slideIn 0.3s ease forwards;
+}
+
+.selection-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text);
+}
+
+#selectAllCheck, .select-task-check {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.select-task-check {
+    margin-right: 15px;
+    opacity: 0.6;
+}
+
+/* Logic to highlight trashcan when selection is active */
+.selection-active .delete-icon {
+    opacity: 1 !important;
+    color: var(--danger);
+    animation: shakeIcon 0.5s infinite linear;
+}
+/* --- PROFILE CUSTOMIZER STYLES --- */
+.btn-ghost-sm {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-light);
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: 0.2s;
+}
+
+.btn-ghost-sm:hover {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.drawer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+.btn-primary-sm {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+/* --- SELECTION & ICON EFFECTS --- */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shakeIcon {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(5deg); }
+    75% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.selection-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+    padding: 10px 20px;
+    border-radius: 14px;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    animation: slideIn 0.3s ease forwards;
+}
+
+.selection-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text);
+}
+
+#selectAllCheck, .select-task-check {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.select-task-check { margin-right: 15px; opacity: 0.6; }
+.selection-active .delete-icon {
+    opacity: 1 !important;
+    color: var(--danger);
+    animation: shakeIcon 0.5s infinite linear;
+}
+/* --- AVATAR & PROFILE STYLES --- */
+.avatar-large {
+    width: 85px;
+    height: 85px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    margin: 0 auto 10px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background-size: cover;
+    background-position: center;
+}
+
+.avatar-large:hover {
+    border-color: var(--accent);
+    transform: scale(1.03);
+}
+
+.btn-ghost-sm {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-light);
+    font-size: 0.7rem;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: 600;
+}
+
+.btn-ghost-sm:hover {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.drawer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+.btn-primary-sm {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+/* --- SELECTION & ICON EFFECTS --- */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shakeIcon {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(5deg); }
+    75% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.selection-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+    padding: 12px 20px;
+    border-radius: 14px;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    animation: slideIn 0.3s ease forwards;
+}
+
+.selection-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text);
+}
+
+#selectAllCheck, .select-task-check {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.select-task-check { margin-right: 15px; opacity: 0.6; }
+.selection-active .delete-icon {
+    opacity: 1 !important;
+    color: var(--danger);
+    animation: shakeIcon 0.5s infinite linear;
+}

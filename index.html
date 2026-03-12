@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTask | Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="loginOverlay" class="auth-overlay">
+        <div class="auth-card">
+            <div class="brand-hero">
+                <img src="STM.png" alt="Logo" class="login-logo-big">
+                <h1 class="login-app-name">SmartTask<span class="pro-tag">Pro</span></h1>
+            </div>
+            <h2>Welcome</h2>
+            <p>Sign in to manage your schedule</p>
+            <div class="auth-form">
+                <input type="text" id="usernameInput" placeholder="User ID / Name">
+                <input type="password" id="passwordInput" placeholder="Password">
+                <button id="loginBtn" class="btn-primary">Get Started</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="app-header">
+        <div class="header-top">
+            <div class="brand">
+                <img src="STM.png" alt="Logo" class="nav-logo">
+                <h1>SmartTask<span style="font-size: 0.7rem; opacity: 0.5; margin-left: 4px;">PRO</span></h1>
+            </div>
+            <div class="header-actions">
+                <button id="menuToggle" class="btn-icon" title="Settings">⚙️</button>
+            </div>
+        </div>
+        <p id="userWelcome" class="account-label"></p>
+    </header>
+
+    <div id="settingsDrawer" class="drawer-overlay">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h3>Settings</h3>
+                <button id="closeDrawer" class="btn-icon">✕</button>
+            </div>
+            <div class="drawer-body">
+                <div class="profile-section">
+                    <div class="avatar-wrapper" style="position: relative; display: inline-block;">
+                        <div id="avatarDisplay" class="avatar-large" title="Click to change photo">👤</div>
+                        <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                    </div>
+                    <h4 id="profileNameDisplay">User</h4>
+                    <p id="profileRoleDisplay">Pro Account</p>
+                    <div style="display: flex; gap: 10px; justify-content: center; margin-top: 5px;">
+                        <button id="editProfileBtn" class="btn-ghost-sm">Edit Profile</button>
+                        <button id="removePhotoBtn" class="btn-ghost-sm" style="color: var(--danger); display: none;">Remove Photo</button>
+                    </div>
+                </div>
+
+                <div id="editProfileForm" style="display: none; margin-top: 15px; animation: slideIn 0.3s ease;">
+                    <input type="text" id="editNameInput" class="drawer-input" placeholder="Your Name">
+                    <input type="text" id="editRoleInput" class="drawer-input" placeholder="Your Role">
+                    <button id="saveProfileBtn" class="btn-primary-sm">Save Changes</button>
+                </div>
+
+                <hr class="drawer-divider">
+                <div class="setting-item-column">
+                    <span>Accent Color</span>
+                    <div class="theme-palette">
+                        <div class="color-dot" data-color="#000000" style="background: #000000;"></div>
+                        <div class="color-dot active" data-color="#2563eb" style="background: #2563eb;"></div>
+                        <div class="color-dot" data-color="#7c3aed" style="background: #7c3aed;"></div>
+                        <div class="color-dot" data-color="#db2777" style="background: #db2777;"></div>
+                        <div class="color-dot" data-color="#059669" style="background: #059669;"></div>
+                    </div>
+                </div>
+                <div class="setting-item" style="margin-top: 25px;">
+                    <span>Dark Mode</span>
+                    <button id="themeToggle" class="btn-icon">🌓</button>
+                </div>
+                <button id="logoutBtn" class="btn-primary" style="margin-top: 30px; width: 100%;">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="content">
+        <div class="task-creator-card">
+            <input type="text" id="taskInput" placeholder="What needs to be done?">
+            <div class="scheduler-grid">
+                <div class="input-group">
+                    <label>Date</label>
+                    <input type="date" id="dateInput">
+                </div>
+                <div class="input-group">
+                    <label>Time</label>
+                    <input type="time" id="timeInput">
+                </div>
+            </div>
+            <button id="addBtn" class="btn-primary">Add Task</button>
+        </div>
+
+        <div id="selectionToolbar" class="selection-toolbar" style="display: none;">
+            <div class="selection-info">
+                <input type="checkbox" id="selectAllCheck">
+                <span id="selectCount">0 selected</span>
+            </div>
+            <span style="font-size: 0.7rem; opacity: 0.5; font-weight: 600;">Click 🗑️ to delete</span>
+        </div>
+
+        <ul id="taskList"></ul>
+    </main>
+
+    <div id="deleteModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Delete Task?</h3>
+            <p>This action cannot be undone.</p>
+            <div class="modal-buttons">
+                <button id="cancelBtn" class="btn-ghost">Cancel</button>
+                <button id="confirmDeleteBtn" class="btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="bulkDeleteModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 style="color: var(--danger);">Delete Selected?</h3>
+            <p>Are you sure you want to remove all selected tasks?</p>
+            <div class="modal-buttons">
+                <button id="cancelBulkBtn" class="btn-ghost">Cancel</button>
+                <button id="confirmBulkDeleteBtn" class="btn-danger">Delete All</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-area"></div>
+    <script src="script.js"></script>
+</body>
+</html>
